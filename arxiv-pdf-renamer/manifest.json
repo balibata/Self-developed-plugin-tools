@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "arXiv PDF 自动命名",
+  "version": "1.0.0",
+  "description": "下载 arXiv 论文 PDF 时自动改成论文标题，并按 Windows / macOS / Linux 的文件名规则处理非法字符。",
+  "minimum_chrome_version": "116",
+  "permissions": ["downloads", "storage"],
+  "host_permissions": ["https://export.arxiv.org/*", "https://arxiv.org/*"],
+  "optional_host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "arXiv PDF 自动命名",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}

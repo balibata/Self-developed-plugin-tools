@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "OpenReview 通知整理器",
+  "version": "1.0.0",
+  "description": "在 OpenReview 通知页面按会议和年份（如 CVPR 2027、WWW 2027）自动分组显示全部通知。",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "打开 OpenReview 通知",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://openreview.net/*"],
+      "js": ["parser.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>arXiv PDF 自动命名</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" width="22" height="22" alt="">
+    <div class="h-text">
+      <h1>arXiv PDF 自动命名</h1>
+      <p id="osLine" class="muted">检测系统中…</p>
+    </div>
+    <label class="switch" title="启用 / 停用">
+      <input type="checkbox" id="enabled"><span></span>
+    </label>
+  </header>
+
+  <section>
+    <label class="field">
+      <span>命名模板</span>
+      <input id="template" type="text" spellcheck="false" placeholder="{title}">
+    </label>
+    <div class="chips">
+      <button data-ph="{title}">标题</button>
+      <button data-ph="{id}">arXiv 编号</button>
+      <button data-ph="{year}">年份</button>
+      <button data-ph="{author}">第一作者</button>
+      <button data-ph="/">子文件夹 /</button>
+    </div>
+
+    <div class="row2">
+      <label class="field">
+        <span>非法字符</span>
+        <select id="charStyle">
+          <option value="ascii">换成相近字符（: → -）</option>
+          <option value="fullwidth">换成全角字符（: → ：）</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>空格</span>
+        <select id="spaceReplace">
+          <option value="">保留</option>
+          <option value="_">下划线 _</option>
+          <option value="-">连字符 -</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="field inline">
+      <span>文件名最多</span>
+      <input id="maxLength" type="number" min="20" max="240" step="10">
+      <span>个字符</span>
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="generic">
+      <span>也处理非 arXiv 的 PDF<small>用 PDF 内嵌标题或论文页面信息命名，需要授予读取网站的权限</small></span>
+    </label>
+
+    <div class="preview">
+      <span class="muted">示例</span>
+      <code id="preview"></code>
+    </div>
+  </section>
+
+  <section>
+    <div class="test">
+      <input id="testInput" type="text" placeholder="粘贴 arXiv 链接或编号试试，如 1706.03762" spellcheck="false">
+      <button id="testBtn">试一下</button>
+    </div>
+    <code id="testOut" class="out" hidden></code>
+  </section>
+
+  <section>
+    <h2>最近重命名</h2>
+    <ul id="recent"><li class="muted">还没有记录。下载一篇 arXiv 论文试试。</li></ul>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
