@@ -1,0 +1,56 @@
+Current Association Manager state
+
+QOS Records
+
+QOS=qos1(7881)
+    UsageRaw=8994712.425969
+    GrpJobs=N(2) GrpJobsAccrue=N(25) GrpSubmitJobs=15001(41) GrpWall=N(21345.94)
+    GrpTRES=cpu=18(15),mem=144000(122880),energy=N(0),node=N(2),billing=N(15),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=5(5),gres/gpu:a100=N(0),gres/gpu:b200=N(5),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(0),gres/gpumem=N(0),gres/gpuutil=N(0)
+    GrpTRESMins=cpu=N(149911),mem=N(1263316358),energy=N(0),node=N(21345),billing=N(149911),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(46770),gres/gpu:a100=N(0),gres/gpu:b200=N(46770),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(0),gres/gpumem=N(0),gres/gpuutil=N(0)
+    GrpTRESRunMins=cpu=N(21271),mem=N(174258176),energy=N(0),node=N(2847),billing=N(21271),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(7090),gres/gpu:a100=N(0),gres/gpu:b200=N(7090),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(0),gres/gpumem=N(0),gres/gpuutil=N(0)
+    MaxWallPJ=44640
+    MaxTRESPJ=
+    MaxTRESPN=
+    MaxTRESMinsPJ=
+    MinPrioThresh= 
+    MinTRESPJ=
+    PreemptMode=OFF
+    Priority=36000
+    Account Limits
+      acct5
+        MaxJobsPA=N(2) MaxJobsAccruePA=N(25) MaxSubmitJobsPA=N(41)
+        MaxTRESPA=cpu=N(15),mem=N(122880),energy=N(0),node=N(2),billing=N(15),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(5),gres/gpu:a100=N(0),gres/gpu:b200=N(5),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(0),gres/gpumem=N(0),gres/gpuutil=N(0)
+        MaxTRESRunMinsPA=cpu=N(21271),mem=N(174258176),energy=N(0),node=N(2847),billing=N(21271),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(7090),gres/gpu:a100=N(0),gres/gpu:b200=N(7090),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(0),gres/gpumem=N(0),gres/gpuutil=N(0)
+    User Limits
+      user1(1000)
+        MaxJobsPU=N(2) MaxJobsAccruePU=N(25) MaxSubmitJobsPU=10001(41)
+        MaxTRESPU=cpu=N(15),mem=N(122880),energy=N(0),node=N(2),billing=N(15),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(5),gres/gpu:a100=N(0),gres/gpu:b200=N(5),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(0),gres/gpumem=N(0),gres/gpuutil=N(0)
+        MaxTRESRunMinsPU=cpu=N(21271),mem=N(174258176),energy=N(0),node=N(2847),billing=N(21271),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(7090),gres/gpu:a100=N(0),gres/gpu:b200=N(7090),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(0),gres/gpumem=N(0),gres/gpuutil=N(0)
+QOS=qos2(9195)
+    UsageRaw=162458017.951604
+    GrpJobs=N(24) GrpJobsAccrue=N(57) GrpSubmitJobs=15001(108) GrpWall=N(361440.65)
+    GrpTRES=cpu=228(120),mem=1824000(628736),energy=N(0),node=N(7),billing=N(120),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=24(24),gres/gpu:a100=N(0),gres/gpu:b200=N(12),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(12),gres/gpumem=N(0),gres/gpuutil=N(0)
+    GrpTRESMins=cpu=N(2707633),mem=N(23022224882),energy=N(0),node=N(361543),billing=N(2707633),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(415235),gres/gpu:a100=N(0),gres/gpu:b200=N(227691),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(10884),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(55804),gres/gpumem=N(0),gres/gpuutil=N(0)
+    GrpTRESRunMins=cpu=N(462144),mem=N(1971894510),energy=N(0),node=N(113910),billing=N(462144),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(113910),gres/gpu:a100=N(0),gres/gpu:b200=N(110658),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(3251),gres/gpumem=N(0),gres/gpuutil=N(0)
+    MaxWallPJ=44640
+    MaxTRESPJ=
+    MaxTRESPN=
+    MaxTRESMinsPJ=
+    MinPrioThresh= 
+    MinTRESPJ=
+    PreemptMode=OFF
+    Priority=36000
+    Account Limits
+      acct6
+        MaxJobsPA=N(24) MaxJobsAccruePA=N(57) MaxSubmitJobsPA=N(108)
+        MaxTRESPA=cpu=N(120),mem=N(628736),energy=N(0),node=N(7),billing=N(120),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(24),gres/gpu:a100=N(0),gres/gpu:b200=N(12),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(12),gres/gpumem=N(0),gres/gpuutil=N(0)
+        MaxTRESRunMinsPA=cpu=N(462144),mem=N(1971894510),energy=N(0),node=N(113910),billing=N(462144),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(113910),gres/gpu:a100=N(0),gres/gpu:b200=N(110658),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(3251),gres/gpumem=N(0),gres/gpuutil=N(0)
+    User Limits
+      user2(1000)
+        MaxJobsPU=N(12) MaxJobsAccruePU=N(57) MaxSubmitJobsPU=10001(96)
+        MaxTRESPU=cpu=N(72),mem=N(432128),energy=N(0),node=N(4),billing=N(72),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(12),gres/gpu:a100=N(0),gres/gpu:b200=N(0),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(12),gres/gpumem=N(0),gres/gpuutil=N(0)
+        MaxTRESRunMinsPU=cpu=N(19509),mem=N(158860731),energy=N(0),node=N(3251),billing=N(19509),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(3251),gres/gpu:a100=N(0),gres/gpu:b200=N(0),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(3251),gres/gpumem=N(0),gres/gpuutil=N(0)
+      user3(1000)
+        MaxJobsPU=N(12) MaxJobsAccruePU=N(0) MaxSubmitJobsPU=10001(12)
+        MaxTRESPU=cpu=N(48),mem=N(196608),energy=N(0),node=N(3),billing=N(48),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(12),gres/gpu:a100=N(0),gres/gpu:b200=N(12),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(0),gres/gpumem=N(0),gres/gpuutil=N(0)
+        MaxTRESRunMinsPU=cpu=N(442635),mem=N(1813033779),energy=N(0),node=N(110658),billing=N(442635),fs/disk=N(0),vmem=N(0),pages=N(0),gres/gpu=N(110658),gres/gpu:a100=N(0),gres/gpu:b200=N(110658),gres/gpu:geforce=N(0),gres/gpu:gh200=N(0),gres/gpu:l4=N(0),gres/gpu:quadro=N(0),gres/gpu:rtx_pro_6000=N(0),gres/gpumem=N(0),gres/gpuutil=N(0)

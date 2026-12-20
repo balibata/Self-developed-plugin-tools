@@ -1,0 +1,5 @@
+40000902|PD|testgrp|testgrp|testuser|cpu=32,mem=200G,node=1,billing=32,gres/gpu=4|
+40000901|R|testgrp|testgrp|testuser|cpu=32,mem=200G,node=1,billing=32,gres/gpu=4,gres/gpu:b200=4|
+40000301|R|testgrp|testgrp|testuser|cpu=4,mem=16G,node=1,billing=4|
+40000601|R|testgrp|testgrp|testuser|cpu=4,mem=16G,node=1,billing=4|
+40001001|R|testgrp|testgrp|testuser|cpu=12,mem=100G,node=1,billing=12,gres/gpu=4,gres/gpu:rtx_pro_6000=4|

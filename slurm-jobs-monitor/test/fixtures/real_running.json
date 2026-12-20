@@ -1,0 +1,2295 @@
+{
+ "errors": [],
+ "jobs": [
+  {
+   "account": "testgrp",
+   "accrue_time": {
+    "infinite": false,
+    "number": 1794181655,
+    "set": true
+   },
+   "admin_comment": "",
+   "allocating_node": "login9",
+   "array_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_max_tasks": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_task_id": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "array_task_string": "",
+   "association_id": 36573,
+   "batch_features": "",
+   "batch_flag": true,
+   "batch_host": "c0201a-s4",
+   "billable_tres": {
+    "infinite": false,
+    "number": 4.0,
+    "set": true
+   },
+   "burst_buffer": "",
+   "burst_buffer_state": "",
+   "cluster": "hipergator",
+   "cluster_features": "",
+   "command": "/blue/testgrp/testuser/jobs/cpu_job1.sbatch",
+   "comment": "",
+   "container": "",
+   "container_id": "",
+   "contiguous": false,
+   "core_spec": 0,
+   "cores_per_socket": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_governor": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_maximum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpus": {
+    "infinite": false,
+    "number": 4,
+    "set": true
+   },
+   "cpus_per_task": {
+    "infinite": false,
+    "number": 4,
+    "set": true
+   },
+   "cpus_per_tres": "",
+   "cron": "",
+   "current_working_directory": "/blue/testgrp/testuser/jobs",
+   "deadline": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "delay_boot": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "dependency": "",
+   "derived_exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "eligible_time": {
+    "infinite": false,
+    "number": 1794181655,
+    "set": true
+   },
+   "end_time": {
+    "infinite": false,
+    "number": 1796860267,
+    "set": true
+   },
+   "excluded_nodes": "",
+   "exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "extra": "",
+   "failed_node": "",
+   "features": "",
+   "federation_origin": "",
+   "federation_siblings_active": "",
+   "federation_siblings_viable": "",
+   "flags": [
+    "EXACT_TASK_COUNT_REQUESTED",
+    "EXACT_CPU_COUNT_REQUESTED",
+    "ACCRUE_COUNT_CLEARED",
+    "JOB_WAS_RUNNING",
+    "EXACT_MEMORY_REQUESTED",
+    "USING_DEFAULT_PARTITION",
+    "USING_DEFAULT_QOS",
+    "USING_DEFAULT_WCKEY",
+    "BACKFILL_ATTEMPTED"
+   ],
+   "gres_detail": [],
+   "group_id": 2001,
+   "group_name": "testgrp",
+   "het_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "het_job_id_set": "",
+   "het_job_offset": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "hold": false,
+   "job_id": 40000101,
+   "job_size_str": [],
+   "job_state": [
+    "RUNNING"
+   ],
+   "last_sched_evaluation": {
+    "infinite": false,
+    "number": 1794181867,
+    "set": true
+   },
+   "licenses": "",
+   "licenses_allocated": "",
+   "mail_type": [
+    "BEGIN",
+    "END",
+    "FAIL"
+   ],
+   "mail_user": "testuser@example.edu",
+   "max_cpus": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "max_nodes": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "maximum_switch_wait_time": 0,
+   "mcs_label": "",
+   "memory_per_cpu": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "memory_per_node": {
+    "infinite": false,
+    "number": 16384,
+    "set": true
+   },
+   "memory_per_tres": "",
+   "minimum_cpus_per_node": {
+    "infinite": false,
+    "number": 4,
+    "set": true
+   },
+   "minimum_tmp_disk_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "name": "cpu-job1",
+   "network": "",
+   "nice": 0,
+   "node_count": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "nodes": "c0201a-s4",
+   "partition": "hpg-milan",
+   "power": {
+    "flags": []
+   },
+   "pre_sus_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preempt_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preemptable_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "prefer": "",
+   "priority": {
+    "infinite": false,
+    "number": 53586,
+    "set": true
+   },
+   "priority_by_partition": [],
+   "profile": [
+    "NOT_SET"
+   ],
+   "qos": "testgrp",
+   "reboot": false,
+   "requeue": false,
+   "required_nodes": "",
+   "required_switches": 0,
+   "resize_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "restart_cnt": 0,
+   "resv_name": "",
+   "scheduled_nodes": "",
+   "segment_size": 0,
+   "selinux_context": "",
+   "shared": [],
+   "sockets_per_board": 0,
+   "sockets_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "standard_error": "/blue/testgrp/testuser/jobs/logs/%x_%j.err",
+   "standard_input": "/dev/null",
+   "standard_output": "/blue/testgrp/testuser/jobs/logs/%x_%j.out",
+   "start_time": {
+    "infinite": false,
+    "number": 1794181867,
+    "set": true
+   },
+   "state_description": "",
+   "state_reason": "None",
+   "stderr_expanded": "/blue/testgrp/testuser/jobs/logs/cpu-job1_40000101.err",
+   "stdin_expanded": "/dev/null",
+   "stdout_expanded": "/blue/testgrp/testuser/jobs/logs/cpu-job1_40000101.out",
+   "step_id": {
+    "job_id": {
+     "infinite": false,
+     "number": 40000101,
+     "set": true
+    },
+    "sluid": "sEXAMPLE000001",
+    "step_het_component": {
+     "infinite": false,
+     "number": 0,
+     "set": false
+    },
+    "step_id": "entire"
+   },
+   "submit_line": "sbatch cpu_job1.sbatch",
+   "submit_time": {
+    "infinite": false,
+    "number": 1794181655,
+    "set": true
+   },
+   "suspend_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "system_comment": "",
+   "tasks": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "tasks_per_board": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_core": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_socket": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_tres": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "thread_spec": 32766,
+   "threads_per_core": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "time_limit": {
+    "infinite": false,
+    "number": 44640,
+    "set": true
+   },
+   "time_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tres_alloc_str": "cpu=4,mem=16G,node=1,billing=4",
+   "tres_bind": "",
+   "tres_freq": "",
+   "tres_per_job": "",
+   "tres_per_node": "",
+   "tres_per_socket": "",
+   "tres_per_task": "cpu=4",
+   "tres_req_str": "cpu=4,mem=16G,node=1,billing=4",
+   "user_id": 1001,
+   "user_name": "testuser",
+   "wckey": ""
+  },
+  {
+   "account": "testgrp",
+   "accrue_time": {
+    "infinite": false,
+    "number": 1796605646,
+    "set": true
+   },
+   "admin_comment": "",
+   "allocating_node": "c0201a-s4",
+   "array_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_max_tasks": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_task_id": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "array_task_string": "",
+   "association_id": 33666,
+   "batch_features": "",
+   "batch_flag": true,
+   "batch_host": "c0201a-s2",
+   "billable_tres": {
+    "infinite": false,
+    "number": 4.0,
+    "set": true
+   },
+   "burst_buffer": "",
+   "burst_buffer_state": "",
+   "cluster": "hipergator",
+   "cluster_features": "",
+   "command": "/blue/testgrp/testuser/jobs/cpu_job2.sbatch",
+   "comment": "",
+   "container": "",
+   "container_id": "",
+   "contiguous": false,
+   "core_spec": 0,
+   "cores_per_socket": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_governor": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_maximum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpus": {
+    "infinite": false,
+    "number": 4,
+    "set": true
+   },
+   "cpus_per_task": {
+    "infinite": false,
+    "number": 4,
+    "set": true
+   },
+   "cpus_per_tres": "",
+   "cron": "",
+   "current_working_directory": "/blue/testgrp/testuser/jobs",
+   "deadline": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "delay_boot": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "dependency": "",
+   "derived_exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "eligible_time": {
+    "infinite": false,
+    "number": 1796605646,
+    "set": true
+   },
+   "end_time": {
+    "infinite": false,
+    "number": 1797296997,
+    "set": true
+   },
+   "excluded_nodes": "",
+   "exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "extra": "",
+   "failed_node": "",
+   "features": "",
+   "federation_origin": "",
+   "federation_siblings_active": "",
+   "federation_siblings_viable": "",
+   "flags": [
+    "EXACT_TASK_COUNT_REQUESTED",
+    "EXACT_CPU_COUNT_REQUESTED",
+    "ACCRUE_COUNT_CLEARED",
+    "JOB_WAS_RUNNING",
+    "EXACT_MEMORY_REQUESTED",
+    "USING_DEFAULT_ACCOUNT",
+    "USING_DEFAULT_PARTITION",
+    "USING_DEFAULT_QOS",
+    "USING_DEFAULT_WCKEY",
+    "BACKFILL_ATTEMPTED"
+   ],
+   "gres_detail": [],
+   "group_id": 2001,
+   "group_name": "testgrp",
+   "het_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "het_job_id_set": "",
+   "het_job_offset": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "hold": false,
+   "job_id": 40000301,
+   "job_size_str": [],
+   "job_state": [
+    "RUNNING"
+   ],
+   "last_sched_evaluation": {
+    "infinite": false,
+    "number": 1796605797,
+    "set": true
+   },
+   "licenses": "",
+   "licenses_allocated": "",
+   "mail_type": [
+    "BEGIN",
+    "END",
+    "FAIL"
+   ],
+   "mail_user": "testuser@example.edu",
+   "max_cpus": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "max_nodes": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "maximum_switch_wait_time": 0,
+   "mcs_label": "",
+   "memory_per_cpu": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "memory_per_node": {
+    "infinite": false,
+    "number": 16384,
+    "set": true
+   },
+   "memory_per_tres": "",
+   "minimum_cpus_per_node": {
+    "infinite": false,
+    "number": 4,
+    "set": true
+   },
+   "minimum_tmp_disk_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "name": "cpu-job2",
+   "network": "",
+   "nice": 0,
+   "node_count": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "nodes": "c0201a-s2",
+   "partition": "hpg-milan",
+   "power": {
+    "flags": []
+   },
+   "pre_sus_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preempt_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preemptable_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "prefer": "",
+   "priority": {
+    "infinite": false,
+    "number": 57867,
+    "set": true
+   },
+   "priority_by_partition": [],
+   "profile": [
+    "NOT_SET"
+   ],
+   "qos": "testgrp",
+   "reboot": false,
+   "requeue": false,
+   "required_nodes": "",
+   "required_switches": 0,
+   "resize_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "restart_cnt": 0,
+   "resv_name": "",
+   "scheduled_nodes": "",
+   "segment_size": 0,
+   "selinux_context": "",
+   "shared": [],
+   "sockets_per_board": 0,
+   "sockets_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "standard_error": "/blue/testgrp/testuser/jobs/logs/%x_%j.err",
+   "standard_input": "/dev/null",
+   "standard_output": "/blue/testgrp/testuser/jobs/logs/%x_%j.out",
+   "start_time": {
+    "infinite": false,
+    "number": 1796605797,
+    "set": true
+   },
+   "state_description": "",
+   "state_reason": "None",
+   "stderr_expanded": "/blue/testgrp/testuser/jobs/logs/cpu-job2_40000301.err",
+   "stdin_expanded": "/dev/null",
+   "stdout_expanded": "/blue/testgrp/testuser/jobs/logs/cpu-job2_40000301.out",
+   "step_id": {
+    "job_id": {
+     "infinite": false,
+     "number": 40000301,
+     "set": true
+    },
+    "sluid": "sEXAMPLE000002",
+    "step_het_component": {
+     "infinite": false,
+     "number": 0,
+     "set": false
+    },
+    "step_id": "entire"
+   },
+   "submit_line": "sbatch cpu_job2.sbatch",
+   "submit_time": {
+    "infinite": false,
+    "number": 1796605646,
+    "set": true
+   },
+   "suspend_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "system_comment": "",
+   "tasks": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "tasks_per_board": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_core": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_socket": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_tres": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "thread_spec": 32766,
+   "threads_per_core": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "time_limit": {
+    "infinite": false,
+    "number": 11520,
+    "set": true
+   },
+   "time_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tres_alloc_str": "cpu=4,mem=16G,node=1,billing=4",
+   "tres_bind": "",
+   "tres_freq": "",
+   "tres_per_job": "",
+   "tres_per_node": "",
+   "tres_per_socket": "",
+   "tres_per_task": "cpu=4",
+   "tres_req_str": "cpu=4,mem=16G,node=1,billing=4",
+   "user_id": 1001,
+   "user_name": "testuser",
+   "wckey": ""
+  },
+  {
+   "account": "testgrp",
+   "accrue_time": {
+    "infinite": false,
+    "number": 1796758741,
+    "set": true
+   },
+   "admin_comment": "",
+   "allocating_node": "c0201a-s2",
+   "array_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_max_tasks": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_task_id": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "array_task_string": "",
+   "association_id": 33666,
+   "batch_features": "",
+   "batch_flag": true,
+   "batch_host": "c0103a-s3",
+   "billable_tres": {
+    "infinite": false,
+    "number": 32.0,
+    "set": true
+   },
+   "burst_buffer": "",
+   "burst_buffer_state": "",
+   "cluster": "hipergator",
+   "cluster_features": "",
+   "command": "/orange/testgrp/testuser/projB/tools/eval_gpu.sbatch",
+   "comment": "",
+   "container": "",
+   "container_id": "",
+   "contiguous": false,
+   "core_spec": 0,
+   "cores_per_socket": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_governor": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_maximum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpus": {
+    "infinite": false,
+    "number": 32,
+    "set": true
+   },
+   "cpus_per_task": {
+    "infinite": false,
+    "number": 32,
+    "set": true
+   },
+   "cpus_per_tres": "",
+   "cron": "",
+   "current_working_directory": "/orange/testgrp/testuser/projB",
+   "deadline": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "delay_boot": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "dependency": "",
+   "derived_exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "eligible_time": {
+    "infinite": false,
+    "number": 1796758741,
+    "set": true
+   },
+   "end_time": {
+    "infinite": false,
+    "number": 1796803379,
+    "set": true
+   },
+   "excluded_nodes": "",
+   "exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "extra": "",
+   "failed_node": "",
+   "features": "",
+   "federation_origin": "",
+   "federation_siblings_active": "",
+   "federation_siblings_viable": "",
+   "flags": [
+    "EXACT_CPU_COUNT_REQUESTED",
+    "ACCRUE_COUNT_CLEARED",
+    "JOB_WAS_RUNNING",
+    "EXACT_MEMORY_REQUESTED",
+    "USING_DEFAULT_WCKEY",
+    "BACKFILL_ATTEMPTED"
+   ],
+   "gres_detail": [
+    "gpu:b200:4(IDX:0-2,7)"
+   ],
+   "group_id": 2001,
+   "group_name": "testgrp",
+   "het_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "het_job_id_set": "",
+   "het_job_offset": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "hold": false,
+   "job_id": 40000501,
+   "job_size_str": [],
+   "job_state": [
+    "RUNNING"
+   ],
+   "last_sched_evaluation": {
+    "infinite": false,
+    "number": 1796760179,
+    "set": true
+   },
+   "licenses": "",
+   "licenses_allocated": "",
+   "mail_type": [],
+   "mail_user": "testuser",
+   "max_cpus": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "max_nodes": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "maximum_switch_wait_time": 0,
+   "mcs_label": "",
+   "memory_per_cpu": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "memory_per_node": {
+    "infinite": false,
+    "number": 204800,
+    "set": true
+   },
+   "memory_per_tres": "",
+   "minimum_cpus_per_node": {
+    "infinite": false,
+    "number": 32,
+    "set": true
+   },
+   "minimum_tmp_disk_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "name": "eval-job",
+   "network": "",
+   "nice": 0,
+   "node_count": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "nodes": "c0103a-s3",
+   "partition": "hpg-b200",
+   "power": {
+    "flags": []
+   },
+   "pre_sus_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preempt_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preemptable_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "prefer": "",
+   "priority": {
+    "infinite": false,
+    "number": 67935,
+    "set": true
+   },
+   "priority_by_partition": [],
+   "profile": [
+    "NOT_SET"
+   ],
+   "qos": "testgrp",
+   "reboot": false,
+   "requeue": false,
+   "required_nodes": "",
+   "required_switches": 0,
+   "resize_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "restart_cnt": 0,
+   "resv_name": "",
+   "scheduled_nodes": "",
+   "segment_size": 0,
+   "selinux_context": "",
+   "shared": [],
+   "sockets_per_board": 0,
+   "sockets_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "standard_error": "",
+   "standard_input": "/dev/null",
+   "standard_output": "/orange/testgrp/testuser/projB/logs/slurm/%x-%j.out",
+   "start_time": {
+    "infinite": false,
+    "number": 1796760179,
+    "set": true
+   },
+   "state_description": "",
+   "state_reason": "None",
+   "stderr_expanded": "",
+   "stdin_expanded": "/dev/null",
+   "stdout_expanded": "/orange/testgrp/testuser/projB/logs/slurm/eval-job-40000501.out",
+   "step_id": {
+    "job_id": {
+     "infinite": false,
+     "number": 40000501,
+     "set": true
+    },
+    "sluid": "sEXAMPLE000003",
+    "step_het_component": {
+     "infinite": false,
+     "number": 0,
+     "set": false
+    },
+    "step_id": "entire"
+   },
+   "submit_line": "sbatch --parsable --export=PATH=/opt/slurm/bin:/usr/local/bin:/usr/bin:/bin,HOME=/home/testuser,USER=testuser,MODE=read tools/eval_gpu.sbatch deadbeef",
+   "submit_time": {
+    "infinite": false,
+    "number": 1796758741,
+    "set": true
+   },
+   "suspend_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "system_comment": "",
+   "tasks": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "tasks_per_board": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_core": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_socket": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_tres": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "thread_spec": 32766,
+   "threads_per_core": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "time_limit": {
+    "infinite": false,
+    "number": 720,
+    "set": true
+   },
+   "time_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tres_alloc_str": "cpu=32,mem=200G,node=1,billing=32,gres/gpu=4,gres/gpu:b200=4",
+   "tres_bind": "",
+   "tres_freq": "",
+   "tres_per_job": "gres/gpu:4",
+   "tres_per_node": "",
+   "tres_per_socket": "",
+   "tres_per_task": "cpu=32",
+   "tres_req_str": "cpu=32,mem=200G,node=1,billing=32,gres/gpu=4",
+   "user_id": 1001,
+   "user_name": "testuser",
+   "wckey": ""
+  },
+  {
+   "account": "testgrp",
+   "accrue_time": {
+    "infinite": false,
+    "number": 1796769041,
+    "set": true
+   },
+   "admin_comment": "",
+   "allocating_node": "c0201a-s4",
+   "array_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_max_tasks": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_task_id": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "array_task_string": "",
+   "association_id": 33666,
+   "batch_features": "",
+   "batch_flag": true,
+   "batch_host": "c0201a-s13",
+   "billable_tres": {
+    "infinite": false,
+    "number": 4.0,
+    "set": true
+   },
+   "burst_buffer": "",
+   "burst_buffer_state": "",
+   "cluster": "hipergator",
+   "cluster_features": "",
+   "command": "/blue/testgrp/testuser/jobs/notebook.sbatch",
+   "comment": "",
+   "container": "",
+   "container_id": "",
+   "contiguous": false,
+   "core_spec": 0,
+   "cores_per_socket": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_governor": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_maximum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpus": {
+    "infinite": false,
+    "number": 4,
+    "set": true
+   },
+   "cpus_per_task": {
+    "infinite": false,
+    "number": 4,
+    "set": true
+   },
+   "cpus_per_tres": "",
+   "cron": "",
+   "current_working_directory": "/blue/testgrp/testuser/jobs",
+   "deadline": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "delay_boot": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "dependency": "",
+   "derived_exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "eligible_time": {
+    "infinite": false,
+    "number": 1796769041,
+    "set": true
+   },
+   "end_time": {
+    "infinite": false,
+    "number": 1797201074,
+    "set": true
+   },
+   "excluded_nodes": "",
+   "exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "extra": "",
+   "failed_node": "",
+   "features": "",
+   "federation_origin": "",
+   "federation_siblings_active": "",
+   "federation_siblings_viable": "",
+   "flags": [
+    "EXACT_TASK_COUNT_REQUESTED",
+    "EXACT_CPU_COUNT_REQUESTED",
+    "ACCRUE_COUNT_CLEARED",
+    "JOB_WAS_RUNNING",
+    "EXACT_MEMORY_REQUESTED",
+    "USING_DEFAULT_ACCOUNT",
+    "USING_DEFAULT_PARTITION",
+    "USING_DEFAULT_QOS",
+    "USING_DEFAULT_WCKEY"
+   ],
+   "gres_detail": [],
+   "group_id": 2001,
+   "group_name": "testgrp",
+   "het_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "het_job_id_set": "",
+   "het_job_offset": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "hold": false,
+   "job_id": 40000601,
+   "job_size_str": [],
+   "job_state": [
+    "RUNNING"
+   ],
+   "last_sched_evaluation": {
+    "infinite": false,
+    "number": 1796769074,
+    "set": true
+   },
+   "licenses": "",
+   "licenses_allocated": "",
+   "mail_type": [
+    "BEGIN",
+    "END",
+    "FAIL"
+   ],
+   "mail_user": "testuser@example.edu",
+   "max_cpus": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "max_nodes": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "maximum_switch_wait_time": 0,
+   "mcs_label": "",
+   "memory_per_cpu": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "memory_per_node": {
+    "infinite": false,
+    "number": 16384,
+    "set": true
+   },
+   "memory_per_tres": "",
+   "minimum_cpus_per_node": {
+    "infinite": false,
+    "number": 4,
+    "set": true
+   },
+   "minimum_tmp_disk_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "name": "notebook-job",
+   "network": "",
+   "nice": 0,
+   "node_count": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "nodes": "c0201a-s13",
+   "partition": "hpg-milan",
+   "power": {
+    "flags": []
+   },
+   "pre_sus_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preempt_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preemptable_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "prefer": "",
+   "priority": {
+    "infinite": false,
+    "number": 57854,
+    "set": true
+   },
+   "priority_by_partition": [
+    {
+     "partition": "hpg-default",
+     "priority": 57853
+    },
+    {
+     "partition": "hpg-milan",
+     "priority": 57854
+    },
+    {
+     "partition": "hpg-turin",
+     "priority": 57853
+    }
+   ],
+   "profile": [
+    "NOT_SET"
+   ],
+   "qos": "testgrp",
+   "reboot": false,
+   "requeue": false,
+   "required_nodes": "",
+   "required_switches": 0,
+   "resize_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "restart_cnt": 0,
+   "resv_name": "",
+   "scheduled_nodes": "",
+   "segment_size": 0,
+   "selinux_context": "",
+   "shared": [],
+   "sockets_per_board": 0,
+   "sockets_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "standard_error": "/blue/testgrp/testuser/jobs/logs/%x_%j.err",
+   "standard_input": "/dev/null",
+   "standard_output": "/blue/testgrp/testuser/jobs/logs/%x_%j.out",
+   "start_time": {
+    "infinite": false,
+    "number": 1796769074,
+    "set": true
+   },
+   "state_description": "",
+   "state_reason": "None",
+   "stderr_expanded": "/blue/testgrp/testuser/jobs/logs/notebook-job_40000601.err",
+   "stdin_expanded": "/dev/null",
+   "stdout_expanded": "/blue/testgrp/testuser/jobs/logs/notebook-job_40000601.out",
+   "step_id": {
+    "job_id": {
+     "infinite": false,
+     "number": 40000601,
+     "set": true
+    },
+    "sluid": "sEXAMPLE000004",
+    "step_het_component": {
+     "infinite": false,
+     "number": 0,
+     "set": false
+    },
+    "step_id": "entire"
+   },
+   "submit_line": "sbatch notebook.sbatch",
+   "submit_time": {
+    "infinite": false,
+    "number": 1796769041,
+    "set": true
+   },
+   "suspend_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "system_comment": "",
+   "tasks": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "tasks_per_board": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_core": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_socket": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_tres": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "thread_spec": 32766,
+   "threads_per_core": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "time_limit": {
+    "infinite": false,
+    "number": 7200,
+    "set": true
+   },
+   "time_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tres_alloc_str": "cpu=4,mem=16G,node=1,billing=4",
+   "tres_bind": "",
+   "tres_freq": "",
+   "tres_per_job": "",
+   "tres_per_node": "",
+   "tres_per_socket": "",
+   "tres_per_task": "cpu=4",
+   "tres_req_str": "cpu=4,mem=16G,node=1,billing=4",
+   "user_id": 1001,
+   "user_name": "testuser",
+   "wckey": ""
+  },
+  {
+   "account": "testgrp",
+   "accrue_time": {
+    "infinite": false,
+    "number": 1796770132,
+    "set": true
+   },
+   "admin_comment": "",
+   "allocating_node": "c0201a-s4",
+   "array_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_max_tasks": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_task_id": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "array_task_string": "",
+   "association_id": 33666,
+   "batch_features": "",
+   "batch_flag": true,
+   "batch_host": "c0102a-s2",
+   "billable_tres": {
+    "infinite": false,
+    "number": 32.0,
+    "set": true
+   },
+   "burst_buffer": "",
+   "burst_buffer_state": "",
+   "cluster": "hipergator",
+   "cluster_features": "",
+   "command": "/orange/testgrp/testuser/projA/scripts/train.sbatch",
+   "comment": "",
+   "container": "",
+   "container_id": "",
+   "contiguous": false,
+   "core_spec": 0,
+   "cores_per_socket": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_governor": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_maximum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpus": {
+    "infinite": false,
+    "number": 32,
+    "set": true
+   },
+   "cpus_per_task": {
+    "infinite": false,
+    "number": 32,
+    "set": true
+   },
+   "cpus_per_tres": "",
+   "cron": "",
+   "current_working_directory": "/orange/testgrp/testuser/projA",
+   "deadline": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "delay_boot": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "dependency": "",
+   "derived_exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "eligible_time": {
+    "infinite": false,
+    "number": 1796770132,
+    "set": true
+   },
+   "end_time": {
+    "infinite": false,
+    "number": 1796828796,
+    "set": true
+   },
+   "excluded_nodes": "",
+   "exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "extra": "",
+   "failed_node": "",
+   "features": "",
+   "federation_origin": "",
+   "federation_siblings_active": "",
+   "federation_siblings_viable": "",
+   "flags": [
+    "EXACT_TASK_COUNT_REQUESTED",
+    "EXACT_CPU_COUNT_REQUESTED",
+    "ACCRUE_COUNT_CLEARED",
+    "JOB_WAS_RUNNING",
+    "EXACT_MEMORY_REQUESTED",
+    "USING_DEFAULT_ACCOUNT",
+    "USING_DEFAULT_QOS",
+    "USING_DEFAULT_WCKEY"
+   ],
+   "gres_detail": [
+    "gpu:b200:4(IDX:1,3-4,6)"
+   ],
+   "group_id": 2001,
+   "group_name": "testgrp",
+   "het_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "het_job_id_set": "",
+   "het_job_offset": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "hold": false,
+   "job_id": 40000701,
+   "job_size_str": [],
+   "job_state": [
+    "RUNNING"
+   ],
+   "last_sched_evaluation": {
+    "infinite": false,
+    "number": 1796771196,
+    "set": true
+   },
+   "licenses": "",
+   "licenses_allocated": "",
+   "mail_type": [],
+   "mail_user": "testuser",
+   "max_cpus": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "max_nodes": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "maximum_switch_wait_time": 0,
+   "mcs_label": "",
+   "memory_per_cpu": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "memory_per_node": {
+    "infinite": false,
+    "number": 184320,
+    "set": true
+   },
+   "memory_per_tres": "",
+   "minimum_cpus_per_node": {
+    "infinite": false,
+    "number": 32,
+    "set": true
+   },
+   "minimum_tmp_disk_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "name": "train-job",
+   "network": "",
+   "nice": 0,
+   "node_count": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "nodes": "c0102a-s2",
+   "partition": "hpg-b200",
+   "power": {
+    "flags": []
+   },
+   "pre_sus_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preempt_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preemptable_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "prefer": "",
+   "priority": {
+    "infinite": false,
+    "number": 67976,
+    "set": true
+   },
+   "priority_by_partition": [],
+   "profile": [
+    "NOT_SET"
+   ],
+   "qos": "testgrp",
+   "reboot": false,
+   "requeue": false,
+   "required_nodes": "",
+   "required_switches": 0,
+   "resize_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "restart_cnt": 0,
+   "resv_name": "",
+   "scheduled_nodes": "",
+   "segment_size": 0,
+   "selinux_context": "",
+   "shared": [],
+   "sockets_per_board": 0,
+   "sockets_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "standard_error": "",
+   "standard_input": "/dev/null",
+   "standard_output": "/orange/testgrp/testuser/projA/jobs/logs/%x-%j.out",
+   "start_time": {
+    "infinite": false,
+    "number": 1796771196,
+    "set": true
+   },
+   "state_description": "",
+   "state_reason": "None",
+   "stderr_expanded": "",
+   "stdin_expanded": "/dev/null",
+   "stdout_expanded": "/orange/testgrp/testuser/projA/jobs/logs/train-job-40000701.out",
+   "step_id": {
+    "job_id": {
+     "infinite": false,
+     "number": 40000701,
+     "set": true
+    },
+    "sluid": "sEXAMPLE000005",
+    "step_het_component": {
+     "infinite": false,
+     "number": 0,
+     "set": false
+    },
+    "step_id": "entire"
+   },
+   "submit_line": "sbatch --job-name=train-job --partition=hpg-b200 --gpus=4 --cpus-per-task=32 --mem=180gb --time=16:00:00 --export=ALL,MODE=train,START=scratch,RUN=run_a,DATA=data/train,GPUS=4,EXTRA_CONFIG=/orange/testgrp/testuser/projA/configs/config_a.yaml scripts/train.sbatch",
+   "submit_time": {
+    "infinite": false,
+    "number": 1796770132,
+    "set": true
+   },
+   "suspend_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "system_comment": "",
+   "tasks": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "tasks_per_board": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_core": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_socket": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_tres": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "thread_spec": 32766,
+   "threads_per_core": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "time_limit": {
+    "infinite": false,
+    "number": 960,
+    "set": true
+   },
+   "time_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tres_alloc_str": "cpu=32,mem=180G,node=1,billing=32,gres/gpu=4,gres/gpu:b200=4",
+   "tres_bind": "",
+   "tres_freq": "",
+   "tres_per_job": "gres/gpu:4",
+   "tres_per_node": "",
+   "tres_per_socket": "",
+   "tres_per_task": "cpu=32",
+   "tres_req_str": "cpu=32,mem=180G,node=1,billing=32,gres/gpu=4",
+   "user_id": 1001,
+   "user_name": "testuser",
+   "wckey": ""
+  },
+  {
+   "account": "testgrp",
+   "accrue_time": {
+    "infinite": false,
+    "number": 1796770302,
+    "set": true
+   },
+   "admin_comment": "",
+   "allocating_node": "c0201a-s4",
+   "array_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_max_tasks": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "array_task_id": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "array_task_string": "",
+   "association_id": 33666,
+   "batch_features": "",
+   "batch_flag": true,
+   "batch_host": "c0101a-s1",
+   "billable_tres": {
+    "infinite": false,
+    "number": 32.0,
+    "set": true
+   },
+   "burst_buffer": "",
+   "burst_buffer_state": "",
+   "cluster": "hipergator",
+   "cluster_features": "",
+   "command": "/orange/testgrp/testuser/projA/scripts/train.sbatch",
+   "comment": "",
+   "container": "",
+   "container_id": "",
+   "contiguous": false,
+   "core_spec": 0,
+   "cores_per_socket": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_governor": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_maximum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpu_frequency_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "cpus": {
+    "infinite": false,
+    "number": 32,
+    "set": true
+   },
+   "cpus_per_task": {
+    "infinite": false,
+    "number": 32,
+    "set": true
+   },
+   "cpus_per_tres": "",
+   "cron": "",
+   "current_working_directory": "/orange/testgrp/testuser/projA",
+   "deadline": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "delay_boot": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "dependency": "",
+   "derived_exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "eligible_time": {
+    "infinite": false,
+    "number": 1796770302,
+    "set": true
+   },
+   "end_time": {
+    "infinite": false,
+    "number": 1796830785,
+    "set": true
+   },
+   "excluded_nodes": "",
+   "exit_code": {
+    "return_code": {
+     "infinite": false,
+     "number": 0,
+     "set": true
+    },
+    "signal": {
+     "id": {
+      "infinite": false,
+      "number": 0,
+      "set": false
+     },
+     "name": ""
+    },
+    "status": [
+     "SUCCESS"
+    ]
+   },
+   "extra": "",
+   "failed_node": "",
+   "features": "",
+   "federation_origin": "",
+   "federation_siblings_active": "",
+   "federation_siblings_viable": "",
+   "flags": [
+    "EXACT_TASK_COUNT_REQUESTED",
+    "EXACT_CPU_COUNT_REQUESTED",
+    "ACCRUE_COUNT_CLEARED",
+    "JOB_WAS_RUNNING",
+    "EXACT_MEMORY_REQUESTED",
+    "USING_DEFAULT_ACCOUNT",
+    "USING_DEFAULT_QOS",
+    "USING_DEFAULT_WCKEY"
+   ],
+   "gres_detail": [
+    "gpu:b200:4(IDX:1,4-5,7)"
+   ],
+   "group_id": 2001,
+   "group_name": "testgrp",
+   "het_job_id": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "het_job_id_set": "",
+   "het_job_offset": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "hold": false,
+   "job_id": 40000801,
+   "job_size_str": [],
+   "job_state": [
+    "RUNNING"
+   ],
+   "last_sched_evaluation": {
+    "infinite": false,
+    "number": 1796773185,
+    "set": true
+   },
+   "licenses": "",
+   "licenses_allocated": "",
+   "mail_type": [],
+   "mail_user": "testuser",
+   "max_cpus": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "max_nodes": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "maximum_switch_wait_time": 0,
+   "mcs_label": "",
+   "memory_per_cpu": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "memory_per_node": {
+    "infinite": false,
+    "number": 184320,
+    "set": true
+   },
+   "memory_per_tres": "",
+   "minimum_cpus_per_node": {
+    "infinite": false,
+    "number": 32,
+    "set": true
+   },
+   "minimum_tmp_disk_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "name": "train-job",
+   "network": "",
+   "nice": 0,
+   "node_count": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "nodes": "c0101a-s1",
+   "partition": "hpg-b200",
+   "power": {
+    "flags": []
+   },
+   "pre_sus_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preempt_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "preemptable_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "prefer": "",
+   "priority": {
+    "infinite": false,
+    "number": 67977,
+    "set": true
+   },
+   "priority_by_partition": [],
+   "profile": [
+    "NOT_SET"
+   ],
+   "qos": "testgrp",
+   "reboot": false,
+   "requeue": false,
+   "required_nodes": "",
+   "required_switches": 0,
+   "resize_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "restart_cnt": 0,
+   "resv_name": "",
+   "scheduled_nodes": "",
+   "segment_size": 0,
+   "selinux_context": "",
+   "shared": [],
+   "sockets_per_board": 0,
+   "sockets_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "standard_error": "",
+   "standard_input": "/dev/null",
+   "standard_output": "/orange/testgrp/testuser/projA/jobs/logs/%x-%j.out",
+   "start_time": {
+    "infinite": false,
+    "number": 1796773185,
+    "set": true
+   },
+   "state_description": "",
+   "state_reason": "None",
+   "stderr_expanded": "",
+   "stdin_expanded": "/dev/null",
+   "stdout_expanded": "/orange/testgrp/testuser/projA/jobs/logs/train-job-40000801.out",
+   "step_id": {
+    "job_id": {
+     "infinite": false,
+     "number": 40000801,
+     "set": true
+    },
+    "sluid": "sEXAMPLE000006",
+    "step_het_component": {
+     "infinite": false,
+     "number": 0,
+     "set": false
+    },
+    "step_id": "entire"
+   },
+   "submit_line": "sbatch --job-name=train-job --partition=hpg-b200 --gpus=4 --cpus-per-task=32 --mem=180gb --time=16:00:00 --export=ALL,MODE=train,START=ckpt,RUN=run_b,DATA=data/train,GPUS=4,EXTRA_CONFIG=/orange/testgrp/testuser/projA/configs/config_b.yaml scripts/train.sbatch",
+   "submit_time": {
+    "infinite": false,
+    "number": 1796770302,
+    "set": true
+   },
+   "suspend_time": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "system_comment": "",
+   "tasks": {
+    "infinite": false,
+    "number": 1,
+    "set": true
+   },
+   "tasks_per_board": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_core": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_node": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tasks_per_socket": {
+    "infinite": true,
+    "number": 0,
+    "set": false
+   },
+   "tasks_per_tres": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "thread_spec": 32766,
+   "threads_per_core": {
+    "infinite": false,
+    "number": 0,
+    "set": false
+   },
+   "time_limit": {
+    "infinite": false,
+    "number": 960,
+    "set": true
+   },
+   "time_minimum": {
+    "infinite": false,
+    "number": 0,
+    "set": true
+   },
+   "tres_alloc_str": "cpu=32,mem=180G,node=1,billing=32,gres/gpu=4,gres/gpu:b200=4",
+   "tres_bind": "",
+   "tres_freq": "",
+   "tres_per_job": "gres/gpu:4",
+   "tres_per_node": "",
+   "tres_per_socket": "",
+   "tres_per_task": "cpu=32",
+   "tres_req_str": "cpu=32,mem=180G,node=1,billing=32,gres/gpu=4",
+   "user_id": 1001,
+   "user_name": "testuser",
+   "wckey": ""
+  }
+ ],
+ "last_backfill": {
+  "infinite": false,
+  "number": 1796777037,
+  "set": true
+ },
+ "last_update": {
+  "infinite": false,
+  "number": 1796777085,
+  "set": true
+ },
+ "meta": {
+  "client": {
+   "group": "testgrp",
+   "source": "",
+   "user": "testuser"
+  },
+  "command": [
+   "squeue",
+   "--me"
+  ],
+  "plugin": {
+   "accounting_storage": "accounting_storage/slurmdbd",
+   "data_parser": "data_parser/v0.0.44",
+   "name": "",
+   "type": ""
+  },
+  "slurm": {
+   "cluster": "hipergator",
+   "release": "25.11.8",
+   "version": {
+    "major": "25",
+    "micro": "8",
+    "minor": "11"
+   }
+  }
+ },
+ "warnings": []
+}

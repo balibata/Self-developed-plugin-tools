@@ -1,0 +1,13 @@
+HiPerGator Utilization
+                 CPUs: Used/Total    MEM(GB): Used/Total  GPUs: Used/Total
+--------------------------------------------------------------------------
+Total        :  58991/70368   83%    275195/642814   42%    815/1383  58%
+--------------------------------------------------------------------------
+HiPerGator GPU Utilization by type
+ B200 (hpg-b200)   L4 (hpg-turin)     RTX6000 (hpg-rtx6000)
+--------------------------------------------------------------------------
+ 440/448   98%     134/582  23%       241/344  70%
+--------------------------------------------------------------------------
+* Burst QOS uses idle cores at low priority with a 4-day time limit
+* Reserved nodes excluded from HPG utilization metrics
+

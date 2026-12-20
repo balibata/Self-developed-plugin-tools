@@ -1,0 +1,230 @@
+{
+  "name": "slurm-jobs-monitor",
+  "displayName": "Slurm Jobs Monitor",
+  "description": "Read-only live view of your Slurm jobs (squeue --me) in the sidebar: expected start of pending jobs, remaining CPU/GPU/memory of your group QOS, collapsible HiPerGator cluster overview (free GPUs per type), job cards, log viewer, recently finished jobs, status bar summary.",
+  "version": "0.4.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "slurm",
+    "squeue",
+    "hpc",
+    "hipergator",
+    "jobs",
+    "logs",
+    "sbatch",
+    "quota",
+    "gpu",
+    "sinfo"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "slurmJobs",
+          "title": "Slurm Jobs",
+          "icon": "media/slurm-jobs.svg"
+        }
+      ]
+    },
+    "views": {
+      "slurmJobs": [
+        {
+          "type": "webview",
+          "id": "slurmJobs.jobsView",
+          "name": "Jobs",
+          "icon": "media/slurm-jobs.svg",
+          "contextualTitle": "Slurm Jobs"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "slurmJobs.refresh",
+        "title": "Refresh",
+        "category": "Slurm Jobs",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "slurmJobs.openInEditor",
+        "title": "Open in Editor",
+        "category": "Slurm Jobs",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "slurmJobs.focus",
+        "title": "Show Jobs View",
+        "category": "Slurm Jobs"
+      },
+      {
+        "command": "slurmJobs.clearRecent",
+        "title": "Clear Recently Finished Jobs",
+        "category": "Slurm Jobs",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "slurmJobs.toggleCluster",
+        "title": "Toggle HiPerGator Overview",
+        "category": "Slurm Jobs",
+        "icon": "$(pulse)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "slurmJobs.refresh",
+          "when": "view == slurmJobs.jobsView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "slurmJobs.openInEditor",
+          "when": "view == slurmJobs.jobsView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "slurmJobs.toggleCluster",
+          "when": "view == slurmJobs.jobsView && config.slurmJobs.showCluster",
+          "group": "navigation@3"
+        },
+        {
+          "command": "slurmJobs.clearRecent",
+          "when": "view == slurmJobs.jobsView",
+          "group": "z_more@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "slurmJobs.refresh",
+          "when": "activeWebviewPanelId == slurmJobs.editor",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Slurm Jobs Monitor",
+      "properties": {
+        "slurmJobs.refreshInterval": {
+          "type": "number",
+          "default": 10,
+          "minimum": 3,
+          "markdownDescription": "Polling interval (seconds) for `squeue` while the Slurm Jobs view or editor tab is visible. Values below 3 are treated as 3."
+        },
+        "slurmJobs.backgroundRefreshInterval": {
+          "type": "number",
+          "default": 60,
+          "minimum": 0,
+          "markdownDescription": "Polling interval (seconds) while no Slurm Jobs view is visible, used only to keep the status bar item current. `0` pauses polling completely while hidden. Values between 1 and 9 are treated as 10."
+        },
+        "slurmJobs.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the job summary (e.g. \"3R 1P · 16 GPU\") in the status bar."
+        },
+        "slurmJobs.squeuePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the `squeue` executable. Empty = search `PATH`, then `/opt/slurm/bin/squeue`."
+        },
+        "slurmJobs.dataSource": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "json",
+            "text"
+          ],
+          "enumDescriptions": [
+            "Use `squeue --me --json`, fall back to text output if JSON is not supported.",
+            "Always use `squeue --me --json`.",
+            "Always use `squeue -O ...` text output."
+          ],
+          "default": "auto",
+          "description": "How job data is read from squeue."
+        },
+        "slurmJobs.commandTimeout": {
+          "type": "number",
+          "default": 20,
+          "minimum": 2,
+          "description": "Timeout (seconds) for one squeue call."
+        },
+        "slurmJobs.warnMinutes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0,
+          "description": "Highlight running jobs with less than this many minutes left."
+        },
+        "slurmJobs.warnPercent": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Highlight running jobs with less than this percentage of their time limit left."
+        },
+        "slurmJobs.extraLogPatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Extra log file patterns searched for every job. Placeholders: `${jobId}`, `${jobName}`, `${workDir}`, `${user}`, `${arrayJobId}`, `${arrayTaskId}`. `*` is allowed in the file name (last path segment) only. Relative patterns are resolved against the job's working directory. Example: `${workDir}/runs/*/train-${jobId}.log`."
+        },
+        "slurmJobs.recentMaxJobs": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 100,
+          "markdownDescription": "How many jobs that left the queue are kept in the **Recently finished** group (their logs stay viewable). `0` disables the group."
+        },
+        "slurmJobs.recentRetentionHours": {
+          "type": "number",
+          "default": 24,
+          "minimum": 0.1,
+          "markdownDescription": "How long (hours) a finished job stays in the **Recently finished** group."
+        },
+        "slurmJobs.showQuota": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show the **Available** block at the top of the view: how much CPU / GPU / memory can still be requested in your group's QOS (group limit − running jobs of the whole group; pending jobs not counted)."
+        },
+        "slurmJobs.quotaQos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "QOS names shown in the **Available** block, one block each, e.g. `[\"mygroup\", \"mygroup-b\"]`. Empty = the default QOS of your default account (`sacctmgr show user $USER withassoc`)."
+        },
+        "slurmJobs.quotaRefreshInterval": {
+          "type": "number",
+          "default": 30,
+          "minimum": 10,
+          "markdownDescription": "Polling interval (seconds) of the quota (`scontrol show assoc_mgr` + `squeue -q`) while the view is visible. Not queried while hidden. Values below 10 are treated as 10."
+        },
+        "slurmJobs.showCluster": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show the collapsible **HiPerGator** block (whole-cluster CPU / memory / GPU use and free GPUs per type, same numbers as `slurmInfo`, from `sinfo -e --json`). It is collapsed by default; `false` hides it and stops its queries."
+        },
+        "slurmJobs.clusterRefreshInterval": {
+          "type": "number",
+          "default": 60,
+          "minimum": 30,
+          "markdownDescription": "Polling interval (seconds) of the **HiPerGator** block while it is expanded and the view is visible (twice this while collapsed; not queried while hidden). Values below 30 are treated as 30."
+        }
+      }
+    }
+  }
+}

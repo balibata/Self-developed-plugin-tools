@@ -1,0 +1,6 @@
+# local / build artifacts
+_super_agent/
+out/
+node_modules/
+*.bak
+*.vsix.tmp
