@@ -15,7 +15,7 @@
   <img src="docs/images/overview.png" width="360" alt="侧栏总览：配额块、折叠的 HiPerGator 概览、汇总、排队和运行中的作业卡片、Recently finished">
 </p>
 
-> 本文所有截图都用虚构数据生成（组名 `mygroup`、作业名 `train-job`、Job ID 等都是假的）。
+> 本文所有截图都用虚构数据生成（组名 `mygroup`、作业名 `train-job`、Job ID 等都是假的）。截图和示例里的**配额数字**（如 100 CPU / 800 GB / 16 GPU）也是虚构的；扩展实际显示的是**你自己所在组**的 QOS 上限和占用，每个组都不一样，见[按自己组的情况调整配额块](#按自己组的情况调整配额块)。
 
 ## 目录
 
@@ -24,6 +24,7 @@
 - [界面导览](#界面导览)
 - [常用操作](#常用操作)
 - [设置项](#设置项)
+  - [按自己组的情况调整配额块](#按自己组的情况调整配额块)
 - [命令](#命令)
 - [数字是怎么算的](#数字是怎么算的)
 - [在其他 Slurm 集群上使用](#在其他-slurm-集群上使用)
@@ -89,16 +90,18 @@ code --uninstall-extension local.slurm-jobs-monitor
 
 ```
 AVAILABLE · mygroup                        21:07:23
-CPU  ██████░░░░░░░░   74 free / 126
-                              +32 pending
-GPU  ███████░░░░░░░   10 free / 18
-Mem  █████░░░░░░░░░  652G free / 984G
+CPU  ██████░░░░░░░░   56 free / 100
+                              +24 pending
+GPU  ██████░░░░░░░░    9 free / 16
+Mem  █████░░░░░░░░░  528G free / 800G
 ```
 
-- 标题里是 QOS 名。默认显示你**默认账户的默认 QOS**，由扩展用 `sacctmgr show user $USER withassoc` 自动查出，不用自己填。想同时看 burst QOS 等其他 QOS，就在设置 `slurmJobs.quotaQos` 里写，例如 `["mygroup", "mygroup-b"]`，每个 QOS 显示一块。
-- 右边的大号数字是**现在还能申请的量**，小字 `/ 126` 是组的上限。
+> 上面和截图里的配额数字（上限 100 CPU / 800 GB / 16 GPU、剩余 56 / 528G / 9 等）都是**虚构示例**，不代表任何真实的组。扩展实际显示的是**你自己所在组**的 QOS 上限和当前占用，直接从 Slurm 实时读取，每个组都不一样，不需要手动填。想换成别的 QOS（例如 burst QOS 或另一个组）见[按自己组的情况调整配额块](#按自己组的情况调整配额块)。
+
+- 标题里是 QOS 名。默认显示你**默认账户的默认 QOS**，由扩展用 `sacctmgr show user $USER withassoc` 自动查出，不用自己填。想同时看 burst QOS 等其他 QOS，就在设置 `slurmJobs.quotaQos` 里写，例如 `["mygroup", "mygroup-b"]`（换成你自己组的 QOS 名），每个 QOS 显示一块。详见[按自己组的情况调整配额块](#按自己组的情况调整配额块)。
+- 右边的大号数字是**现在还能申请的量**，小字 `/ 100` 是组的上限。
 - 进度条里：**蓝色 = 你自己在跑的**，**紫色 = 组里其他人在跑的**，灰色 = 空闲。鼠标悬停能看到具体数字。
-- 有排队作业时下面会多一行小字 `+32 pending`（悬停能看到其中有多少是你的）。pending 作业不占配额。
+- 有排队作业时下面会多一行小字 `+24 pending`（悬停能看到其中有多少是你的）。pending 作业不占配额。
 - 剩余为 0 时数字变成警告色；上限是无限时显示 `∞`；上限后面带 `*` 表示剩余量被个人上限或账户上限卡住（悬停有说明）。
 - 查询失败时保留上一次的数字，并在区块底部显示带时间的错误小字，不影响下面的作业列表。
 
@@ -202,7 +205,7 @@ limit 3:00:00                              queued 5h 00m
 
 窗口左下角显示 `$(server) 3R 1P · 16 GPU`，即 running 数、pending 数和 running 作业占用的 GPU 数。
 
-- 鼠标悬停：作业列表、最早的预计开始时间、各 QOS 的剩余资源（如 `mygroup free: 74 CPU · 10 GPU · 652 GB`）、集群 GPU 摘要，以及最近的错误。
+- 鼠标悬停：作业列表、最早的预计开始时间、各 QOS 的剩余资源（如 `mygroup free: 56 CPU · 9 GPU · 528 GB`）、集群 GPU 摘要，以及最近的错误。
 - 点击打开 Slurm Jobs 侧栏。
 - 有作业快到时限时，状态栏项变成警告底色；查询出错时末尾多一个警告图标。
 
@@ -253,6 +256,41 @@ limit 3:00:00                              queued 5h 00m
   "slurmJobs.extraLogPatterns": ["${workDir}/outputs/train-${jobId}.log"]
 }
 ```
+
+### 按自己组的情况调整配额块
+
+配额块里的上限和占用**不需要手动填**：扩展每次都直接读 Slurm 的实时限额（`scontrol show assoc_mgr`），所以每个人看到的是自己组的数字。需要决定的只是“显示哪个 QOS”。`slurmJobs.quotaQos` 留空（默认）时，扩展这样自动探测：
+
+1. 运行 `sacctmgr -nP show user $USER withassoc format=user,defaultaccount,account,qos,defaultqos`，列出你所有的 account 和 QOS（结果缓存 15 分钟）。
+2. 取**默认 account** 那一行的**默认 QOS**（defaultqos）。
+3. 那一行没有设默认 QOS 时，取和 account 同名的 QOS；也没有的话，取那一行 QOS 列表里的第一个。
+
+所以只在一个组、限额就设在默认 QOS 上的人，一般什么都不用改。下面几种情况需要自己在设置里改（示例里的 `mygroup` / `mygroup-b` 是占位名，**换成你自己组的 QOS 名**）：
+
+| 情况 | 怎么改 |
+| --- | --- |
+| 想同时看 burst QOS（HiPerGator 上一般是组名加 `-b`） | `"slurmJobs.quotaQos": ["mygroup", "mygroup-b"]`，每个 QOS 显示一块 |
+| 属于多个组 / account，想看的不是默认 account 的那个组，或想几个组一起看 | 把想看的 QOS 都写进 `slurmJobs.quotaQos`，例如 `["mygroup", "<另一个组的 QOS 名>"]` |
+| 自动探测失败（配额块报 `cannot determine the default QOS` 或 `no default QOS found`），或者探测到的 QOS 不是限额所在的那个（集群的 QOS 命名方式不同） | 用下面的命令查到正确的 QOS 名，写进 `slurmJobs.quotaQos` |
+| 不想看配额块 | `"slurmJobs.showQuota": false`，配额查询也随之停止 |
+
+- 写了 `slurmJobs.quotaQos` 之后就只显示列表里的 QOS，不再用自动探测的默认 QOS。扩展仍会运行上面的 `sacctmgr` 命令，用来找出每个 QOS 属于哪个 account（显示账户上限要用）；这一步失败也照常显示，只在配额块底部给一行提示。
+- 最多 8 个；名字只能由字母、数字、`.`、`_`、`-` 组成，不合法的会被忽略。列表里的 QOS 在 `scontrol show assoc_mgr` 里查不到时，配额块会提示 `QOS … not found`。
+- 改完设置立即生效（扩展会清掉旧数字重新查询），不用 Reload Window。用户设置和 Remote 设置都可以写。
+
+查自己有哪些 account / QOS、某个 QOS 的上限是多少（都是只读命令，可以在集成终端里直接运行）：
+
+```bash
+# 你的 account、每个 account 能用的 QOS、默认 QOS
+sacctmgr -nP show assoc user=$USER format=account,qos,defaultqos
+# 扩展自动探测时用的就是这一条（第 2 列是默认 account）
+sacctmgr -nP show user $USER withassoc format=user,defaultaccount,account,qos,defaultqos
+# 某个 QOS 的组上限和当前占用：GrpTRES=cpu=上限(占用),mem=上限(占用)（mem 单位是 MB）,...
+# 把 mygroup 换成你自己组的 QOS 名
+scontrol show assoc_mgr flags=qos qos=mygroup | grep -E '^QOS=|GrpTRES='
+```
+
+在 HiPerGator 上还可以运行 `slurmInfo -g <你的组>`，和它显示的组配额对照（配额块的内存同样按 GB 向下取整）。
 
 ## 命令
 
@@ -306,6 +344,18 @@ limit 3:00:00                              queued 5h 00m
 - 提示超时：集群繁忙时 slurmctld 响应慢，可以调大 `slurmJobs.commandTimeout`。
 - 查询失败时界面保留上一次的数据，错误条上有出错时间；之后查询成功，错误条会自动消失。
 - 配额块或集群块单独报错，不影响作业列表；原因一般是上面[在其他 Slurm 集群上使用](#在其他-slurm-集群上使用)一节说的那些。
+
+### 配额块显示的数字和我们组不一样 / 显示的是别的组
+
+- 先说明：本文截图和示例里的 100 CPU / 800 GB / 16 GPU 等是虚构数字，和你们组对不上是正常的。扩展里显示的才是你们组的真实数字。
+- 看配额块标题 `AVAILABLE · <QOS 名>`，确认显示的是哪个 QOS。如果是别的组：扩展默认取的是你**默认 account 的默认 QOS**，你属于多个组时它可能不是你想看的那个。用 `sacctmgr -nP show assoc user=$USER format=account,qos,defaultqos` 查到你们组的 QOS 名，写进设置 `slurmJobs.quotaQos`，例如 `["mygroup"]`（换成你自己组的 QOS 名）。具体见[按自己组的情况调整配额块](#按自己组的情况调整配额块)。
+- QOS 对了但数字和别的工具（如 `slurmInfo -g <你的组>`）有出入：
+  - 配额块每 30 秒查一次，两边取数时间不同；点刷新按钮可以立即重查。
+  - “剩余”只扣掉全组 **running** 作业的占用，pending 作业不扣（只在旁边显示 `+N pending`）。
+  - 上限后面带 `*` 时，剩余量是被个人上限或账户上限卡住的，比“组上限 − 组占用”小。
+  - 内存按 GB 向下取整显示。
+  - 要看原始数字，运行 `scontrol show assoc_mgr flags=qos qos=<你的 QOS>`，`GrpTRES=` 里括号外是上限、括号里是占用（mem 单位 MB）。
+- 你们组的限额如果不是设在 QOS 的 `GrpTRES` 上（而是设在 account 上），配额块会显示 `∞`，见[在其他 Slurm 集群上使用](#在其他-slurm-集群上使用)。
 
 ### 日志找不到怎么办
 

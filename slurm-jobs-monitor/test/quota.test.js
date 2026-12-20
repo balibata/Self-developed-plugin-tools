@@ -29,10 +29,10 @@ function assocText({ grp, accounts = {}, users = {}, name = 'q1' }) {
 }
 
 test('parseTresUsage: limit(used), N = no limit, memory units -> MB', () => {
-  const m = Q.parseTresUsage('cpu=126(52),mem=1008000(339968),energy=N(0),node=N(4),gres/gpu=18(8),gres/gpu:b200=N(4)');
-  assert.deepEqual(m.get('cpu'), { limit: 126, used: 52 });
-  assert.deepEqual(m.get('mem'), { limit: 1008000, used: 339968 });
-  assert.deepEqual(m.get('gres/gpu'), { limit: 18, used: 8 });
+  const m = Q.parseTresUsage('cpu=100(44),mem=819200(278528),energy=N(0),node=N(4),gres/gpu=16(7),gres/gpu:b200=N(4)');
+  assert.deepEqual(m.get('cpu'), { limit: 100, used: 44 });
+  assert.deepEqual(m.get('mem'), { limit: 819200, used: 278528 });
+  assert.deepEqual(m.get('gres/gpu'), { limit: 16, used: 7 });
   assert.deepEqual(m.get('node'), { limit: null, used: 4 });
   assert.deepEqual(m.get('gres/gpu:b200'), { limit: null, used: 4 });
   // units, should a Slurm version ever print them; plain numbers are MB
@@ -49,59 +49,60 @@ test('parseTresUsage: limit(used), N = no limit, memory units -> MB', () => {
   assert.equal(sq.parseMemToMB('100M'), 100);
 });
 
-test('parseAssocMgr: real (sanitized) scontrol show assoc_mgr output', () => {
+test('parseAssocMgr: scontrol show assoc_mgr output (real format, fictional numbers)', () => {
   const a = Q.parseAssocMgr(read('quota_assoc_mgr.txt'));
   assert.deepEqual(Object.keys(a).sort(), ['testgrp', 'testgrp-b']);
   const g = a.testgrp;
   assert.equal(g.id, 501);
-  assert.deepEqual(g.grp.cpu, { limit: 126, used: 52 });
-  assert.deepEqual(g.grp.mem, { limit: 1008000, used: 339968 });
-  assert.deepEqual(g.grp.gpu, { limit: 18, used: 8 });
+  assert.deepEqual(g.grp.cpu, { limit: 100, used: 44 });
+  assert.deepEqual(g.grp.mem, { limit: 819200, used: 278528 });
+  assert.deepEqual(g.grp.gpu, { limit: 16, used: 7 });
   assert.deepEqual(Object.keys(g.users).sort(), ['otheruser', 'testuser']);
-  assert.deepEqual(g.users.testuser.cpu, { limit: null, used: 52 });
+  assert.deepEqual(g.users.testuser.cpu, { limit: null, used: 44 });
   assert.deepEqual(g.users.otheruser.gpu, { limit: null, used: 0 });
-  assert.deepEqual(g.accounts.testgrp.mem, { limit: null, used: 339968 });
+  assert.deepEqual(g.accounts.testgrp.mem, { limit: null, used: 278528 });
   // burst QOS: big CPU/mem limits, GPU limit 0
   const b = a['testgrp-b'];
-  assert.deepEqual(b.grp.cpu, { limit: 1134, used: 0 });
+  assert.deepEqual(b.grp.cpu, { limit: 900, used: 0 });
+  assert.deepEqual(b.grp.mem, { limit: 7372800, used: 0 });
   assert.deepEqual(b.grp.gpu, { limit: 0, used: 0 });
   assert.deepEqual(Object.keys(b.users).sort(), ['nobody', 'testuser']);
   assert.deepEqual(Q.parseAssocMgr(''), {});
 });
 
-test('parseQueue: real squeue -O output (R + PD, tres-alloc)', () => {
+test('parseQueue: squeue -O output (R + PD, tres-alloc; fictional numbers)', () => {
   const jobs = Q.parseQueue(read('quota_squeue.txt'));
   assert.equal(jobs.length, 5);
-  assert.deepEqual(jobs[0], { jobId: '40000902', state: 'PD', qos: 'testgrp', account: 'testgrp', user: 'testuser', cpu: 32, memMB: 204800, gpu: 4 });
+  assert.deepEqual(jobs[0], { jobId: '40000902', state: 'PD', qos: 'testgrp', account: 'testgrp', user: 'testuser', cpu: 24, memMB: 163840, gpu: 2 });
   const run = jobs.filter((j) => j.state === 'R');
-  assert.equal(run.reduce((s, j) => s + j.cpu, 0), 52);
-  assert.equal(run.reduce((s, j) => s + j.memMB, 0), 339968);
-  assert.equal(run.reduce((s, j) => s + j.gpu, 0), 8);
+  assert.equal(run.reduce((s, j) => s + j.cpu, 0), 44);
+  assert.equal(run.reduce((s, j) => s + j.memMB, 0), 278528);
+  assert.equal(run.reduce((s, j) => s + j.gpu, 0), 7);
   assert.equal(Q.parseQueue('123|PD|q|a|u|(null)|\n').length, 1);
   assert.equal(Q.parseQueue('123|PD|q|a|u|(null)|\n')[0].cpu, 0);
   assert.equal(Q.parseQueue('short|line\n\n').length, 0);
 });
 
-test('summarize: real fixture = slurmInfo numbers (126 CPU / 984 GB / 18 GPU; 52/332G/8 running; 32/200G/4 pending)', () => {
+test('summarize: fixture (fictional quota: 100 CPU / 800 GB / 16 GPU; 44/272G/7 running; 24/160G/2 pending)', () => {
   const a = Q.parseAssocMgr(read('quota_assoc_mgr.txt'));
   const jobs = Q.parseQueue(read('quota_squeue.txt'));
   const s = Q.summarize(a.testgrp, jobs, WHO);
   assert.equal(s.found, true);
   const { cpu, gpu, mem } = s.resources;
-  assert.deepEqual([cpu.limit, cpu.used, cpu.mine, cpu.others, cpu.pending, cpu.pendingMine, cpu.free, cpu.limitedBy], [126, 52, 52, 0, 32, 32, 74, 'group']);
-  assert.deepEqual([gpu.limit, gpu.used, gpu.mine, gpu.others, gpu.pending, gpu.free], [18, 8, 8, 0, 4, 10]);
-  assert.deepEqual([mem.limit, mem.used, mem.pending, mem.free], [1008000, 339968, 204800, 668032]);
-  assert.equal(Math.round(mem.limit / 1024), 984);
-  assert.equal(Math.round(mem.used / 1024), 332);
+  assert.deepEqual([cpu.limit, cpu.used, cpu.mine, cpu.others, cpu.pending, cpu.pendingMine, cpu.free, cpu.limitedBy], [100, 44, 44, 0, 24, 24, 56, 'group']);
+  assert.deepEqual([gpu.limit, gpu.used, gpu.mine, gpu.others, gpu.pending, gpu.free], [16, 7, 7, 0, 2, 9]);
+  assert.deepEqual([mem.limit, mem.used, mem.pending, mem.free], [819200, 278528, 163840, 540672]);
+  assert.equal(Math.round(mem.limit / 1024), 800);
+  assert.equal(Math.round(mem.used / 1024), 272);
   // squeue running sum agrees with assoc_mgr usage
   assert.equal(cpu.queueRunning, cpu.used);
   assert.equal(mem.queueRunning, mem.used);
   assert.equal(gpu.queueRunning, gpu.used);
-  assert.equal(Q.freeSummary(s), '74 CPU · 10 GPU · 652 GB');
+  assert.equal(Q.freeSummary(s), '56 CPU · 9 GPU · 528 GB');
   // burst QOS: no GPU allowed -> 0 free
   const b = Q.summarize(a['testgrp-b'], jobs, { qos: 'testgrp-b', user: 'testuser', account: 'testgrp' });
   assert.equal(b.resources.gpu.free, 0);
-  assert.equal(b.resources.cpu.free, 1134);
+  assert.equal(b.resources.cpu.free, 900);
   assert.equal(b.resources.cpu.pending, 0);
 });
 
@@ -120,12 +121,12 @@ test('summarize: unlimited, floor at 0, my/others split, per-user and per-accoun
   assert.equal(Q.freeSummary(s), '∞ CPU · 0 GPU · ∞ GB');
 
   // per-user cap (MaxTRESPU) tighter than the group's remaining
-  a = Q.parseAssocMgr(assocText({ grp: 'cpu=126(52),mem=1000000(100000),gres/gpu=18(8)', users: { me: 'cpu=40(30),mem=N(50000),gres/gpu=4(4)' } }));
+  a = Q.parseAssocMgr(assocText({ grp: 'cpu=100(44),mem=1000000(100000),gres/gpu=16(7)', users: { me: 'cpu=40(30),mem=N(50000),gres/gpu=4(4)' } }));
   s = Q.summarize(a.q1, [], { qos: 'q1', user: 'me' });
-  assert.deepEqual([s.resources.cpu.groupFree, s.resources.cpu.userFree, s.resources.cpu.free, s.resources.cpu.limitedBy], [74, 10, 10, 'user']);
+  assert.deepEqual([s.resources.cpu.groupFree, s.resources.cpu.userFree, s.resources.cpu.free, s.resources.cpu.limitedBy], [56, 10, 10, 'user']);
   assert.deepEqual([s.resources.gpu.free, s.resources.gpu.limitedBy], [0, 'user']);
   assert.deepEqual([s.resources.mem.free, s.resources.mem.limitedBy], [900000, 'group']);
-  assert.deepEqual([s.resources.cpu.mine, s.resources.cpu.others], [30, 22]);
+  assert.deepEqual([s.resources.cpu.mine, s.resources.cpu.others], [30, 14]);
   assert.equal(s.resources.cpu.pending, 0);
 
   // per-account cap (MaxTRESPA)
@@ -134,10 +135,10 @@ test('summarize: unlimited, floor at 0, my/others split, per-user and per-accoun
   assert.deepEqual([s.resources.cpu.free, s.resources.cpu.limitedBy, s.resources.cpu.accountFree], [10, 'account', 10]);
 
   // user has no record in assoc_mgr -> "mine" from squeue running jobs
-  a = Q.parseAssocMgr(assocText({ grp: 'cpu=100(48),mem=N(0),gres/gpu=8(2)', users: { bob: 'cpu=N(40)' } }));
+  a = Q.parseAssocMgr(assocText({ grp: 'cpu=120(48),mem=N(0),gres/gpu=8(2)', users: { bob: 'cpu=N(40)' } }));
   const jobs = Q.parseQueue('1|R|q1|a|me|cpu=8,mem=10G,node=1,gres/gpu=2|\n2|R|q1|a|bob|cpu=40,mem=1T,node=1|\n3|PD|q1|a|bob|cpu=16,mem=64G,node=1,gres/gpu=1|\n4|PD|other|a|me|cpu=99,mem=1G,node=1|\n');
   s = Q.summarize(a.q1, jobs, { qos: 'q1', user: 'me' });
-  assert.deepEqual([s.resources.cpu.mine, s.resources.cpu.others, s.resources.cpu.free], [8, 40, 52]);
+  assert.deepEqual([s.resources.cpu.mine, s.resources.cpu.others, s.resources.cpu.free], [8, 40, 72]);
   assert.deepEqual([s.resources.cpu.pending, s.resources.cpu.pendingMine], [16, 0], 'other QOS ignored');
   assert.deepEqual([s.resources.gpu.mine, s.resources.gpu.pending], [2, 1]);
   assert.equal(s.resources.mem.queueRunning, 10240 + 1048576);
@@ -182,7 +183,7 @@ test('QuotaService: commands, default QOS, sacctmgr cache (>=10 min), errors', a
   assert.equal(r1.items.length, 1);
   assert.equal(r1.items[0].qos, 'testgrp');
   assert.equal(r1.items[0].account, 'testgrp');
-  assert.equal(r1.items[0].resources.cpu.free, 74);
+  assert.equal(r1.items[0].resources.cpu.free, 56);
   assert.deepEqual(r1.warnings, []);
   assert.deepEqual(svc.calls.map((c) => c[0]), ['sacctmgr', 'scontrol', 'squeue']);
   assert.deepEqual(svc.calls[1], ['scontrol', 'show', 'assoc_mgr', 'flags=qos', 'qos=testgrp']);
@@ -209,14 +210,14 @@ test('QuotaService: commands, default QOS, sacctmgr cache (>=10 min), errors', a
   const s2 = makeFixtureQuota(() => ({}), { fail: { squeue: 'boom' } });
   const r3 = await s2.fetch();
   assert.equal(r3.items[0].resources.cpu.pending, null);
-  assert.equal(r3.items[0].resources.cpu.free, 74);
+  assert.equal(r3.items[0].resources.cpu.free, 56);
   assert.match(r3.warnings[0], /squeue failed \(boom\)/);
   // scontrol fails -> throws
   await assert.rejects(makeFixtureQuota(() => ({}), { fail: { scontrol: 'controller down' } }).fetch(), /controller down/);
   // sacctmgr fails and no explicit QOS -> throws; with explicit QOS -> warning only
   await assert.rejects(makeFixtureQuota(() => ({}), { fail: { sacctmgr: 'dbd down' } }).fetch(), /default QOS.*dbd down/);
   const r4 = await makeFixtureQuota(() => ({ quotaQos: ['testgrp'] }), { fail: { sacctmgr: 'dbd down' } }).fetch();
-  assert.equal(r4.items[0].resources.gpu.free, 10);
+  assert.equal(r4.items[0].resources.gpu.free, 9);
   assert.match(r4.warnings[0], /sacctmgr failed/);
   // unknown QOS
   await assert.rejects(makeFixtureQuota(() => ({ quotaQos: ['nope'] })).fetch(), /not found/);
@@ -243,16 +244,16 @@ test('render: quota block structure, numbers, pending, zero / unlimited, escapin
   const rows = [...html.matchAll(/<div class="q-row q-(\w+)[^"]*" data-res="(\w+)">/g)].map((m) => m[2]);
   assert.deepEqual(rows, ['cpu', 'gpu', 'mem']);
   const frees = [...html.matchAll(/<b class="q-free mono">([^<]*)<\/b>/g)].map((m) => m[1]);
-  assert.deepEqual(frees, ['74', '10', '652G']);
+  assert.deepEqual(frees, ['56', '9', '528G']);
   const lims = [...html.matchAll(/<span class="q-lim mono"> \/ ([^<]*)<\/span>/g)].map((m) => m[1]);
-  assert.deepEqual(lims, ['126', '18', '984G']);
+  assert.deepEqual(lims, ['100', '16', '800G']);
   const pend = [...html.matchAll(/<span class="q-pend"[^>]*>([^<]*)<\/span>/g)].map((m) => m[1]);
-  assert.deepEqual(pend, ['+32 pending', '+4 pending', '+200G pending']);
-  // segmented bar: mine 52/126 = 41.27 %, others 0
-  assert.match(html, /class="q-seg q-mine" data-pct="41.27"/);
+  assert.deepEqual(pend, ['+24 pending', '+2 pending', '+160G pending']);
+  // segmented bar: mine 44/100 = 44.00 %, others 0
+  assert.match(html, /class="q-seg q-mine" data-pct="44.00"/);
   assert.match(html, /class="q-seg q-others" data-pct="0.00"/);
   assert.ok(!/style=/.test(html), 'no inline style (CSP) unless inlineStyle');
-  assert.match(R.quotaHtml({ show: true, data: fixtureQuotaData() }, Object.assign({ inlineStyle: true }, ctx)), /data-pct="41.27" style="width:41.27%"/);
+  assert.match(R.quotaHtml({ show: true, data: fixtureQuotaData() }, Object.assign({ inlineStyle: true }, ctx)), /data-pct="44.00" style="width:44.00%"/);
   assert.ok(!/q-zero/.test(html));
 
   // burst QOS: GPU limit 0 -> warning class; plus an unlimited resource
@@ -271,7 +272,7 @@ test('render: quota block structure, numbers, pending, zero / unlimited, escapin
   const d3 = fixtureQuotaData();
   Object.assign(d3.items[0].resources.cpu, { userLimit: 60, userFree: 8, free: 8, limitedBy: 'user' });
   const h3 = R.quotaHtml({ show: true, data: d3 }, ctx);
-  assert.match(h3, /<b class="q-free mono">8<\/b><span class="q-unit"> free<\/span><span class="q-lim mono"> \/ 126\*<\/span>/);
+  assert.match(h3, /<b class="q-free mono">8<\/b><span class="q-unit"> free<\/span><span class="q-lim mono"> \/ 100\*<\/span>/);
   assert.match(h3, /Limited by your per-user cap \(60 CPU\)/);
 
   // escaping of anything coming from Slurm
@@ -297,10 +298,10 @@ test('render: quota block structure, numbers, pending, zero / unlimited, escapin
   const snap = sq.parseSqueueJson(read('real_running.json'), now);
   const full = R.renderView({ snapshot: snap, quota: { show: true, data: fixtureQuotaData() } }, { mode: 'table', now, snapLocal: now, expanded: new Set(), quotaLocal: now });
   assert.ok(full.startsWith('<div class="quota">') && full.indexOf('class="quota"') < full.indexOf('class="summary"'));
-  assert.equal(R.fmtQuotaMem(1008000), '984G');
+  assert.equal(R.fmtQuotaMem(819200), '800G');
   assert.equal(R.fmtQuotaMem(512), '0.5G');
   assert.equal(R.fmtQuotaMem(0), '0G');
-  assert.equal(R.fmtQuotaMem(9072000), '8859G');
+  assert.equal(R.fmtQuotaMem(7372800), '7200G');
   assert.equal(R.fmtQuotaMem(20 * 1024 * 1024), '20T');
 });
 
@@ -348,10 +349,10 @@ test('extension: quota polled only while visible, status bar tooltip, manual ref
   assert.equal(svc.fetchCount, 1, 'queried when the view became visible');
   assert.ok(monitor.quotaTimer, 'next quota poll armed');
   assert.equal(sb.text, '$(server) 6R 0P · 12 GPU', 'status bar text unchanged');
-  assert.match(sb.tooltip.value, /testgrp free: 74 CPU · 10 GPU · 652 GB/);
+  assert.match(sb.tooltip.value, /testgrp free: 56 CPU · 9 GPU · 528 GB/);
   const qm = view.webview.posted.filter((m) => m.type === 'quota').pop();
   assert.equal(qm.quota.show, true);
-  assert.equal(qm.quota.data.items[0].resources.cpu.free, 74);
+  assert.equal(qm.quota.data.items[0].resources.cpu.free, 56);
   assert.equal(qm.quota.interval, 30);
   view.webview._send({ type: 'ready' });
   await tick(5);
@@ -380,9 +381,9 @@ test('extension: quota polled only while visible, status bar tooltip, manual ref
   await monitor.refreshQuota();
   const qe = view.webview.posted.filter((m) => m.type === 'quota').pop();
   assert.equal(qe.quota.error.message, 'scontrol timed out after 20s');
-  assert.equal(qe.quota.data.items[0].resources.cpu.free, 74, 'last data kept');
+  assert.equal(qe.quota.data.items[0].resources.cpu.free, 56, 'last data kept');
   assert.match(sb.tooltip.value, /quota query failed/);
-  assert.match(sb.tooltip.value, /testgrp free: 74/);
+  assert.match(sb.tooltip.value, /testgrp free: 56/);
   assert.equal(monitor.error, null);
   assert.ok(monitor.snapshot);
   mode.fail = null;
@@ -396,7 +397,7 @@ test('extension: quota polled only while visible, status bar tooltip, manual ref
   assert.deepEqual(monitor.cfg.quotaQos, ['testgrp', 'testgrp-b']);
   assert.equal(svc.fetchCount, before + 1);
   assert.deepEqual(monitor.quotaData.items.map((i) => i.qos), ['testgrp', 'testgrp-b']);
-  assert.match(sb.tooltip.value, /testgrp\\-b free: 1134 CPU · 0 GPU/);
+  assert.match(sb.tooltip.value, /testgrp\\-b free: 900 CPU · 0 GPU/);
 
   // interval lower bound
   T.setConfig('slurmJobs.quotaRefreshInterval', 2);

@@ -5,7 +5,7 @@
  *
  * Data sources (all read-only, see README "剩余可申请资源"):
  *  1. `scontrol show assoc_mgr flags=qos qos=<q1,q2>`  (slurmctld's live accounting state)
- *       GrpTRES=cpu=126(52),mem=1008000(339968),...,gres/gpu=18(8)   -> group limit (used)
+ *       GrpTRES=cpu=100(44),mem=819200(278528),...,gres/gpu=16(7)    -> group limit (used)
  *       Account Limits / <account>  MaxTRESPA=...                       -> per-account limit (used)
  *       User Limits / <user>(uid)   MaxTRESPU=...                       -> per-user limit (my used)
  *     "N" = no limit, mem is in MB. This is exactly what Slurm enforces, limits and usage
@@ -48,7 +48,7 @@ function tresNumber(key, s) {
 }
 
 /**
- * "cpu=126(52),mem=1008000(339968),gres/gpu=18(8),node=N(4)" ->
+ * "cpu=100(44),mem=819200(278528),gres/gpu=16(7),node=N(4)" ->
  * Map key -> {limit: number|null (null = no limit), used: number}
  */
 function parseTresUsage(s) {
@@ -325,7 +325,7 @@ class QuotaService {
   }
 }
 
-/** "74 CPU · 10 GPU · 652 GB" (∞ for no limit) - used in the status bar tooltip. */
+/** "56 CPU · 9 GPU · 528 GB" (∞ for no limit) - used in the status bar tooltip. */
 function freeSummary(item) {
   const r = item.resources;
   const f = (v) => (v === null || v === undefined ? '∞' : String(v));

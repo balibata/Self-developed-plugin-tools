@@ -176,7 +176,7 @@ const scenario = `
     check('quota: block at the top', !!q('#root > .quota:first-child') && qa('.quota .q-group').length === 2, qa('.quota .q-group').length);
     check('quota: 3 rows per QOS', qrows.length === 6, qrows.length);
     var qfree = Array.prototype.map.call(qa('.quota .q-free'), function (e) { return e.textContent; }).join(',');
-    check('quota: free numbers', qfree === '74,10,652G,1134,0,8859G', qfree);
+    check('quota: free numbers', qfree === '56,9,528G,900,0,7200G', qfree);
     var clipped = [];
     Array.prototype.forEach.call(qa('.quota .q-num, .quota .q-label, .quota .q-pend, .quota .q-title'), function (e) {
       var r = e.getBoundingClientRect();
@@ -191,9 +191,9 @@ const scenario = `
     var mine = q('.quota .q-cpu .q-mine');
     var bar = q('.quota .q-cpu .q-bar');
     var mw = mine.getBoundingClientRect().width / bar.getBoundingClientRect().width * 100;
-    check('quota: bar segment width applied (CSP-safe)', Math.abs(mw - 41.27) < 1.5, mw.toFixed(1) + '%');
+    check('quota: bar segment width applied (CSP-safe)', Math.abs(mw - 44) < 1.5, mw.toFixed(1) + '%');
     check('quota: zero row uses the warning style', qa('.quota .q-row.q-zero').length === 1 && getComputedStyle(q('.q-zero .q-free')).color !== getComputedStyle(q('.q-cpu .q-free')).color);
-    check('quota: pending shown', Array.prototype.map.call(qa('.quota .q-pend'), function (e) { return e.textContent; }).join(',') === '+32 pending,+4 pending,+200G pending');
+    check('quota: pending shown', Array.prototype.map.call(qa('.quota .q-pend'), function (e) { return e.textContent; }).join(',') === '+24 pending,+2 pending,+160G pending');
     if (vw >= 700) {
       var tops = Array.prototype.map.call(qa('.quota .q-group:first-child .q-row'), function (e) { return Math.round(e.getBoundingClientRect().top); });
       check('quota (wide): CPU / GPU / Mem side by side', tops[0] === tops[1] && tops[1] === tops[2], tops.join(','));

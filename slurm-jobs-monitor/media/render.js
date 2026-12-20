@@ -600,7 +600,7 @@
 
   var QUOTA_RES = [['cpu', 'CPU'], ['gpu', 'GPU'], ['mem', 'Mem']];
 
-  /** MiB -> compact GB string for the quota block: "652G", "0.5G", "12.5T" (rounded down). */
+  /** MiB -> compact GB string for the quota block: "528G", "0.5G", "12.5T" (rounded down). */
   function fmtQuotaMem(mb) {
     if (mb === null || mb === undefined || !isFinite(mb)) return '–';
     if (mb <= 0) return '0G';
